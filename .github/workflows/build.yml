@@ -338,7 +338,7 @@ jobs:
   # ANDROID_KEYSTORE_PASSWORD; the same key on every release, so installed copies update in place (docs/BUILDING.md,
   # "Making a release"). Without the secrets the job fails: a release never ships an unsigned or debug APK. The APK
   # is checked before it goes out: signed (apksigner), not debuggable, and its version the tag's.
-    package-android:
+      package-android:
     needs: [draft]
     if: >-
       !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') &&
