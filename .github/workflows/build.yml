@@ -338,11 +338,11 @@ jobs:
   # ANDROID_KEYSTORE_PASSWORD; the same key on every release, so installed copies update in place (docs/BUILDING.md,
   # "Making a release"). Without the secrets the job fails: a release never ships an unsigned or debug APK. The APK
   # is checked before it goes out: signed (apksigner), not debuggable, and its version the tag's.
-  package-android:
+    package-android:
     needs: [draft]
     if: >-
-  !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') &&
-  (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.platforms == 'all'))
+      !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') &&
+      (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.platforms == 'all'))
     runs-on: ubuntu-24.04
     permissions:
       contents: write     # upload to the draft release
@@ -438,11 +438,11 @@ jobs:
   # checked to be the headset's build (its manifest asks for head tracking). It has the phone app's application id and
   # key, so a newer release's Quest APK installs over the one on the headset. Without the secrets the job fails, as
   # package-android does.
-  package-quest:
+    package-quest:
     needs: [draft]
     if: >-
-  !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') &&
-  (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.platforms == 'all'))
+      !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') &&
+      (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.platforms == 'all'))
     runs-on: ubuntu-24.04
     permissions:
       contents: write     # upload to the draft release
