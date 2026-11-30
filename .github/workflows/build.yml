@@ -70,10 +70,9 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build pkg-config libasound2-dev libpulse-dev libpipewire-0.3-dev \
-            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev \
-            libwayland-dev libdecor-0-dev libxkbcommon-dev libegl1-mesa-dev libdrm-dev libgbm-dev \
-            libudev-dev libdbus-1-dev zlib1g-dev
+          sudo apt-get install -y ninja-build pkg-config libasound2-dev libpulse-dev libpipewire-0.3-dev
+          sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev
+          sudo apt-get install -y libwayland-dev libdecor-0-dev libxkbcommon-dev libegl1-mesa-dev libdrm-dev libgbm-dev libudev-dev libdbus-1-dev zlib1g-dev g++-12
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - name: Build app, tools and tests
@@ -331,14 +330,13 @@ jobs:
           path: |
             ${{ env.PKG }}.zip
             ${{ env.PKG }}.tar.gz
-          if-no-files-found: error
-
-  # The Android APK (android/README.md): the release build (arm64-v8a + x86_64), signed with the project's own key
+          if-no-files-found: error     
+      # The Android APK (android/README.md): the release build (arm64-v8a + x86_64), signed with the project's own key
   # (android/make-release-key.sh) from the repository secrets ANDROID_KEYSTORE_BASE64 (the .jks, base64) and
   # ANDROID_KEYSTORE_PASSWORD; the same key on every release, so installed copies update in place (docs/BUILDING.md,
   # "Making a release"). Without the secrets the job fails: a release never ships an unsigned or debug APK. The APK
   # is checked before it goes out: signed (apksigner), not debuggable, and its version the tag's.
-      package-android:
+  package-android:
     needs: [draft]
     if: >-
       !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') &&
@@ -438,7 +436,9 @@ jobs:
   # checked to be the headset's build (its manifest asks for head tracking). It has the phone app's application id and
   # key, so a newer release's Quest APK installs over the one on the headset. Without the secrets the job fails, as
   # package-android does.
-    package-quest:
+    
+    
+  package-quest:
     needs: [draft]
     if: >-
       !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') &&
